@@ -14,11 +14,12 @@ const EU_BASE_URL = 'https://platform-integration-api-eu.nordstellar.com';
 
 /**
  * Expression resolving the API base URL from the credential's selected region.
- * Any region other than "eu" or "custom" (including credentials saved before the
- * region field existed) falls back to the US host. Keep in sync with the
- * credential test in NordStellarIntegrationApi.credentials.ts.
+ * EU always wins. Otherwise a Base URL stored by a credential saved before the
+ * region field existed is kept, and new credentials, which have no Base URL, use
+ * the US host. Keep in sync with the credential test in
+ * NordStellarIntegrationApi.credentials.ts.
  */
-export const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : $credentials.region === "custom" ? $credentials.baseUrl : "${US_BASE_URL}"`;
+export const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : $credentials.baseUrl || "${US_BASE_URL}"`;
 
 export const EVENT_TYPE_OPTIONS: INodePropertyOptions[] = [
 	{

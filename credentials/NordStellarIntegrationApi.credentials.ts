@@ -14,11 +14,12 @@ const US_BASE_URL = 'https://platform-integration-api.nordstellar.com';
 
 const EU_BASE_URL = 'https://platform-integration-api-eu.nordstellar.com';
 
-// Resolves the API base URL from the selected region. Any region other than
-// "eu" or "custom" (including credentials saved before the region field
-// existed) falls back to the US host. Keep in sync with requestDefaults
-// in NordStellar.node.ts.
-const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : $credentials.region === "custom" ? $credentials.baseUrl : "${US_BASE_URL}"`;
+// Resolves the API base URL from the selected region. EU always wins. Otherwise
+// a Base URL stored by a credential saved before the region field existed is
+// kept (it may point at the EU host or another nordstellar.com host), and new
+// credentials, which have no Base URL, use the US host. Keep in sync with
+// requestDefaults in NordStellar.node.ts.
+const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : $credentials.baseUrl || "${US_BASE_URL}"`;
 
 const ALLOWED_DOMAINS = `${ALLOWED_DOMAIN}, *.${ALLOWED_DOMAIN}`;
 
@@ -72,30 +73,19 @@ export class NordStellarIntegrationApi implements ICredentialType {
 					value: 'eu',
 					description: `You log in at platform-eu.nordstellar.com. Uses ${EU_BASE_URL}.`,
 				},
-				{
-					name: 'Custom',
-					value: 'custom',
-					description: 'Enter the Integration API base URL manually',
-				},
 			],
 			default: 'us',
 			description:
 				'The NordStellar region your organization is on. Pick the one whose platform address you use to log in.',
 		},
+		// Legacy: before the region field existed the Base URL was a free-text field.
+		// Kept as a hidden field (not removed, and without displayOptions) so n8n
+		// still passes a stored value through at runtime instead of dropping it.
 		{
 			displayName: 'Base URL',
 			name: 'baseUrl',
-			type: 'string',
+			type: 'hidden',
 			default: '',
-			required: true,
-			placeholder: US_BASE_URL,
-			description:
-				'Base URL of the NordStellar Integration API (without trailing slash). Must be an HTTPS URL on a nordstellar.com domain.',
-			displayOptions: {
-				show: {
-					region: ['custom'],
-				},
-			},
 		},
 		{
 			displayName: 'Access Token',
