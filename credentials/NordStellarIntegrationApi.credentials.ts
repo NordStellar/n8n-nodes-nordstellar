@@ -10,6 +10,16 @@ import {
 
 const ALLOWED_DOMAIN = 'nordstellar.com';
 
+const US_BASE_URL = 'https://platform-integration-api.nordstellar.com';
+
+const EU_BASE_URL = 'https://platform-integration-api-eu.nordstellar.com';
+
+// Resolves the API base URL from the selected region. Any region other than
+// "eu" or "custom" (including credentials saved before the region field
+// existed) falls back to the US host. Keep in sync with requestDefaults
+// in NordStellar.node.ts.
+const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : $credentials.region === "custom" ? $credentials.baseUrl : "${US_BASE_URL}"`;
+
 const ALLOWED_DOMAINS = `${ALLOWED_DOMAIN}, *.${ALLOWED_DOMAIN}`;
 
 function assertUrlIsAllowed(requestOptions: IHttpRequestOptions): void {
@@ -48,14 +58,44 @@ export class NordStellarIntegrationApi implements ICredentialType {
 
 	properties: INodeProperties[] = [
 		{
+			displayName: 'Region',
+			name: 'region',
+			type: 'options',
+			options: [
+				{
+					name: 'US (Default)',
+					value: 'us',
+					description: `You log in at platform.nordstellar.com. Uses ${US_BASE_URL}.`,
+				},
+				{
+					name: 'EU',
+					value: 'eu',
+					description: `You log in at platform-eu.nordstellar.com. Uses ${EU_BASE_URL}.`,
+				},
+				{
+					name: 'Custom',
+					value: 'custom',
+					description: 'Enter the Integration API base URL manually',
+				},
+			],
+			default: 'us',
+			description:
+				'The NordStellar region your organization is on. Pick the one whose platform address you use to log in.',
+		},
+		{
 			displayName: 'Base URL',
 			name: 'baseUrl',
 			type: 'string',
-			default: 'https://platform-integration-api.nordstellar.com',
+			default: '',
 			required: true,
-			placeholder: 'https://platform-integration-api.nordstellar.com',
+			placeholder: US_BASE_URL,
 			description:
 				'Base URL of the NordStellar Integration API (without trailing slash). Must be an HTTPS URL on a nordstellar.com domain.',
+			displayOptions: {
+				show: {
+					region: ['custom'],
+				},
+			},
 		},
 		{
 			displayName: 'Access Token',
@@ -136,7 +176,7 @@ export class NordStellarIntegrationApi implements ICredentialType {
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: '={{$credentials.baseUrl}}/v3',
+			baseURL: `={{${BASE_URL_EXPRESSION}}}/v3`,
 			url: '/projects',
 			method: 'GET',
 			qs: {

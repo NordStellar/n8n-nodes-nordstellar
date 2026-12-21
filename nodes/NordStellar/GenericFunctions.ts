@@ -8,6 +8,18 @@ import {
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const US_BASE_URL = 'https://platform-integration-api.nordstellar.com';
+
+const EU_BASE_URL = 'https://platform-integration-api-eu.nordstellar.com';
+
+/**
+ * Expression resolving the API base URL from the credential's selected region.
+ * Any region other than "eu" or "custom" (including credentials saved before the
+ * region field existed) falls back to the US host. Keep in sync with the
+ * credential test in NordStellarIntegrationApi.credentials.ts.
+ */
+export const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : $credentials.region === "custom" ? $credentials.baseUrl : "${US_BASE_URL}"`;
+
 export const EVENT_TYPE_OPTIONS: INodePropertyOptions[] = [
 	{
 		name: 'Attack Surface DNS Vulnerability',

@@ -16,7 +16,10 @@ In n8n: **Settings → Community Nodes → Install**, then enter `n8n-nodes-nord
 
 Create a credential of type **NordStellar Integration API** and provide:
 
-- **Base URL** – base URL of the Integration API (default `https://platform-integration-api.nordstellar.com`). Must be an HTTPS URL on a `nordstellar.com` domain.
+- **Region** – the NordStellar region your organization is on:
+  - **US (Default)** – you log in at `platform.nordstellar.com`; uses `https://platform-integration-api.nordstellar.com`
+  - **EU** – you log in at `platform-eu.nordstellar.com`; uses `https://platform-integration-api-eu.nordstellar.com`
+  - **Custom** – enter the **Base URL** yourself. Must be an HTTPS URL on a `nordstellar.com` domain.
 - **Access Token** – access token generated in the NordStellar platform. See the [Integration API docs](https://docs.nordstellar.com/platform/integrations-api) for how to set it up.
 
 ## Operations
