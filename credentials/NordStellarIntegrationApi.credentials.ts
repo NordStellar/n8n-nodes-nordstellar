@@ -10,6 +10,17 @@ import {
 
 const ALLOWED_DOMAIN = 'nordstellar.com';
 
+const US_BASE_URL = 'https://platform-integration-api.nordstellar.com';
+
+const EU_BASE_URL = 'https://platform-integration-api-eu.nordstellar.com';
+
+/**
+ * Expression resolving the API base URL from the selected region. Anything other
+ * than "eu", including credentials saved before the region field existed, uses
+ * the US host. Shared by the credential test and the node's requestDefaults.
+ */
+export const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : "${US_BASE_URL}"`;
+
 const ALLOWED_DOMAINS = `${ALLOWED_DOMAIN}, *.${ALLOWED_DOMAIN}`;
 
 function assertUrlIsAllowed(requestOptions: IHttpRequestOptions): void {
@@ -48,14 +59,24 @@ export class NordStellarIntegrationApi implements ICredentialType {
 
 	properties: INodeProperties[] = [
 		{
-			displayName: 'Base URL',
-			name: 'baseUrl',
-			type: 'string',
-			default: 'https://platform-integration-api.nordstellar.com',
-			required: true,
-			placeholder: 'https://platform-integration-api.nordstellar.com',
+			displayName: 'Region',
+			name: 'region',
+			type: 'options',
+			options: [
+				{
+					name: 'US (Default)',
+					value: 'us',
+					description: `You log in at platform.nordstellar.com. Uses ${US_BASE_URL}.`,
+				},
+				{
+					name: 'EU',
+					value: 'eu',
+					description: `You log in at platform-eu.nordstellar.com. Uses ${EU_BASE_URL}.`,
+				},
+			],
+			default: 'us',
 			description:
-				'Base URL of the NordStellar Integration API (without trailing slash). Must be an HTTPS URL on a nordstellar.com domain.',
+				'The NordStellar region your organization is on. Pick the one whose platform address you use to log in.',
 		},
 		{
 			displayName: 'Access Token',
@@ -136,7 +157,7 @@ export class NordStellarIntegrationApi implements ICredentialType {
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: '={{$credentials.baseUrl}}/v3',
+			baseURL: `={{${BASE_URL_EXPRESSION}}}/v3`,
 			url: '/projects',
 			method: 'GET',
 			qs: {

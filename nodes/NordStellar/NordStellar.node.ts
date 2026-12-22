@@ -1,5 +1,6 @@
 import { INodeType, INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
 
+import { BASE_URL_EXPRESSION } from '../../credentials/NordStellarIntegrationApi.credentials';
 import { EVENT_TYPE_OPTIONS, validateEventType, validateUuidParameters } from './GenericFunctions';
 
 export class NordStellar implements INodeType {
@@ -24,7 +25,7 @@ export class NordStellar implements INodeType {
 			},
 		],
 		requestDefaults: {
-			baseURL: '={{$credentials.baseUrl}}/v3',
+			baseURL: `={{${BASE_URL_EXPRESSION}}}/v3`,
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
@@ -185,7 +186,7 @@ export class NordStellar implements INodeType {
 								method: 'PATCH',
 								url: '=/events/{{$parameter["eventId"]}}/is_resolved',
 								body: {
-									isResolved: '={{$parameter["isResolved"]}}',
+									is_resolved: '={{$parameter["isResolved"]}}',
 								},
 							},
 							send: {
