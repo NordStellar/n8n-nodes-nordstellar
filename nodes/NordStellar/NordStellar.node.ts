@@ -1,11 +1,7 @@
 import { INodeType, INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
 
-import {
-	BASE_URL_EXPRESSION,
-	EVENT_TYPE_OPTIONS,
-	validateEventType,
-	validateUuidParameters,
-} from './GenericFunctions';
+import { BASE_URL_EXPRESSION } from '../../credentials/NordStellarIntegrationApi.credentials';
+import { EVENT_TYPE_OPTIONS, validateEventType, validateUuidParameters } from './GenericFunctions';
 
 export class NordStellar implements INodeType {
 	description: INodeTypeDescription = {

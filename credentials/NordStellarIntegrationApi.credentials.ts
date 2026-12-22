@@ -14,12 +14,12 @@ const US_BASE_URL = 'https://platform-integration-api.nordstellar.com';
 
 const EU_BASE_URL = 'https://platform-integration-api-eu.nordstellar.com';
 
-// Resolves the API base URL from the selected region. EU always wins. Otherwise
-// a Base URL stored by a credential saved before the region field existed is
-// kept (it may point at the EU host or another nordstellar.com host), and new
-// credentials, which have no Base URL, use the US host. Keep in sync with
-// requestDefaults in NordStellar.node.ts.
-const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : $credentials.baseUrl || "${US_BASE_URL}"`;
+/**
+ * Expression resolving the API base URL from the selected region. Anything other
+ * than "eu", including credentials saved before the region field existed, uses
+ * the US host. Shared by the credential test and the node's requestDefaults.
+ */
+export const BASE_URL_EXPRESSION = `$credentials.region === "eu" ? "${EU_BASE_URL}" : "${US_BASE_URL}"`;
 
 const ALLOWED_DOMAINS = `${ALLOWED_DOMAIN}, *.${ALLOWED_DOMAIN}`;
 
@@ -77,15 +77,6 @@ export class NordStellarIntegrationApi implements ICredentialType {
 			default: 'us',
 			description:
 				'The NordStellar region your organization is on. Pick the one whose platform address you use to log in.',
-		},
-		// Legacy: before the region field existed the Base URL was a free-text field.
-		// Kept as a hidden field (not removed, and without displayOptions) so n8n
-		// still passes a stored value through at runtime instead of dropping it.
-		{
-			displayName: 'Base URL',
-			name: 'baseUrl',
-			type: 'hidden',
-			default: '',
 		},
 		{
 			displayName: 'Access Token',
