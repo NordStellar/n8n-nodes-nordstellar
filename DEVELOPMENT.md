@@ -16,8 +16,10 @@ npm run dev
 ```
 
 `n8n-node dev` starts a local n8n instance with this node loaded and rebuilds on changes. When
-it prints the URL, open **http://localhost:5678**, create a *NordStellar Integration API*
-credential (base URL is pre-filled; paste your access token), then add a **NordStellar** node
+it prints the URL, open **http://localhost:5678**. On the first run, n8n asks you to create a
+local owner account (any email and password). Then create a *NordStellar Integration API*
+credential: pick the **Region** whose platform you log in to (US for `platform.nordstellar.com`,
+EU for `platform-eu.nordstellar.com`) and paste your access token. Add a **NordStellar** node
 and run e.g. *Project → Get Many*.
 
 Don't run `npm run build` while `npm run dev` is running — both write to `dist/` and clobber
