@@ -24,10 +24,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
-      # OIDC trusted publishing requires npm >= 11.5.1; Node 22 bundles npm 10.x.
+      # OIDC trusted publishing requires npm >= 11.5.1; update npm instead of relying on the version bundled with Node.
       - name: Update npm for trusted publishing
         run: npm install -g npm@latest
 
