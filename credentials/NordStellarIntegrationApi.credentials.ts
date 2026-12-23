@@ -55,7 +55,7 @@ export class NordStellarIntegrationApi implements ICredentialType {
 
 	documentationUrl = 'https://docs.nordstellar.com';
 
-	icon: Icon = 'file:nordStellar.svg';
+	icon: Icon = { light: 'file:nordStellar.svg', dark: 'file:nordStellar.dark.svg' };
 
 	properties: INodeProperties[] = [
 		{
