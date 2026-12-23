@@ -7,7 +7,7 @@ export class NordStellar implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'NordStellar',
 		name: 'nordStellar',
-		icon: 'file:nordStellar.svg',
+		icon: { light: 'file:../../icons/nordStellar.svg', dark: 'file:../../icons/nordStellar.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',

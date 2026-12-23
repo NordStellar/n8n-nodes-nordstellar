@@ -1,6 +1,6 @@
 # Development
 
-Requires **Node.js 22** (see `.nvmrc`; this is the version n8n itself requires). With
+Requires **Node.js 24** (see `.nvmrc`; this is the version n8n itself requires). With
 [nvm](https://github.com/nvm-sh/nvm): `nvm use`.
 
 ```sh
